@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Arthur Trindade | Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <nav>
+
+        <div class="logo">Arthur.dev</div>
+        <ul>
+            <li><a href="#sobre">Quem Sou Eu</a></li>
+            <li><a href="#hobbies">Meus Hobbies</a></li>
+            <li><a href="#metas">Metas</a></li>
+        </ul>
+        <li><a href="#contato">Contato</a></li>
+    </nav>
+
+    <section id="sobre" class="section">
+        <h1>Quem Sou Eu</h1>
+        <p>
+           Nascido  e criado em Belo horizonte-MG, quando nasci fui muito bom recebido por meus avós, desde que minha mãe descobriu que estava gravida eu era muito amado por todos, fui crescendo e jogando futebol como toda criança brasileira, aos 13 anos descobri um novo gosto : O basquete, no inicio nem sabia  nada sobre,  mas conforme eu fui acompanhando eu fui melhorando, e aos 14 anos descobrir um novo gosto : A progamação e durante 1 ano eu criei um gosto por ela e acho que descobri minha profissão, e é nela que eu estou dedicado a estudar 
+        </p>
+    </section>
+
+    <section id="hobbies" class="section">
+        <h1>Meus Hobbies</h1>
+        <ul>
+            <li>💻 Programação como contei, tem 1 ano que estou estudando programação, ela virou um hobbie pra mim porque quando eu vejo que eu estou programando melhor me anima e me deixa mais animado e curioso sobre </li>
+            <li>⚽ Futebol desde pequeno eu jogo bola como qualquer menino que tem nacionalidade brasileira, hoje em dia não disputo campeonatos nem treino, mas sempre que tiver um futebol para brincar eu gosto  </li>
+            <li>🏀 Basquete eu criei um gosto por basquete a uns 3 anos quando meu primo me mostrou como joga desde então procuro sempre melhorar a cada dia </li>
+        </ul>
+    </section>
+
+    <section id="metas" class="section">
+        <h1>Metas</h1>
+        <p>
+            As minhas metas para 2026 é começar algum curso provovalmente sobre programação, melhorar o meu joelho para que eu possa continuar praticando esportes que é uma coisa que eu gosto muito, quero melhorar na questão de ser um homem melhor, a cada dia tentar ser mais parecido com Jesus. 
+        </p>
+    </section>
+    
+    
+
+    <section id="contato" class="section">
+    <h1>Contato & Avaliação</h1>
+
+    <form id="form" action="https://formspree.io/f/xjgeeypy" method="POST" class="form-contato">
+        
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu email" required>
+        <textarea name="mensagem" placeholder="Deixe um comentário..." required></textarea>
+
+        <select name="avaliacao" required>
+            <option value="">Avaliação</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <button type="submit" id="btn">Enviar</button>
+
+        <p id="status" class="status-msg"></p>
+
+    </form>
+</section>
+<script>
+const form = document.getElementById("form");
+const statusMsg = document.getElementById("status");
+const btn = document.getElementById("btn");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    
+    btn.innerText = "Enviando...";
+    btn.disabled = true;
+
+    const data = new FormData(form);
+
+    const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+        statusMsg.innerText = "✅ Avaliação enviada com sucesso!";
+        statusMsg.style.color = "#38bdf8";
+        form.reset();
+    } else {
+        statusMsg.innerText = "❌ Ocorreu um erro. Tente novamente.";
+        statusMsg.style.color = "red";
+    }
+
+    btn.innerText = "Enviar";
+    btn.disabled = false;
+});
+</script>
+</body>
+</html>
